@@ -5,6 +5,5 @@ from . import views
 app_name = "games"
 
 urlpatterns = [
-    path("", views.game_list, name="game_list"),
-    path("games/<int:pk>/", views.game_detail, name="game_detail"),
+    path("", views.home, name="home"),
 ]

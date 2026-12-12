@@ -1,10 +1,8 @@
-from django.shortcuts import get_object_or_404, render
-
-from .models import Game
+from django.shortcuts import render
 
 
 def home(request):
     context = {
-        title:"Georgia Tech v.s Duke"
+        "title": "Georgia Tech vs Duke",
     }
-    return render(request, 'games/home.html' , context)
+    return render(request, "games/home.html", context)
