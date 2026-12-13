@@ -1,0 +1,11 @@
+<article class="drive-card">
+  <header class="drive-card__header">
+    <h2 class="drive-card__team">{{ drive.scoring_team }}</h2>
+    <span class="drive-card__clock">Q{{ drive.quarter }} · {{ drive.quarter_clock }}</span>
+  </header>
+  <p class="drive-card__result">{{ drive.result }}</p>
+  <p class="drive-card__details">{{ drive.drive_play_yard_details }}</p>
+  {% if drive.play_summary %}
+    {% include "games/components/drive_summary.html" with summary=drive.play_summary summary_id=drive.pk %}
+  {% endif %}
+</article>

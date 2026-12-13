@@ -1,0 +1,116 @@
+/*
+ * The glowing "LED" wire leading into a drive. It sits in the drive it
+ * leads to, so it takes that drive's scoring team color.
+ */
+.drive-wire {
+  position: absolute;
+  z-index: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--team-color);
+  box-shadow:
+    0 0 4px var(--team-color),
+    0 0 12px var(--team-color),
+    0 0 28px color-mix(in srgb, var(--team-color) 60%, transparent);
+  animation: wire-flicker 6s infinite;
+}
+
+/* A bright highlight that travels along the wire in drive order. */
+.drive-wire__pulse {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  animation: var(--pulse-duration) linear infinite;
+}
+
+/* Default: wire comes in from the left (left-to-right rows). */
+.drive-wire {
+  top: 50%;
+  left: calc(-1 * var(--gap-x));
+  width: var(--gap-x);
+  height: var(--wire-thickness);
+  transform: translateY(-50%);
+}
+
+.drive-wire__pulse {
+  background-image: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95), transparent);
+  background-size: 40% 100%;
+  animation-name: pulse-left-to-right;
+}
+
+/* Right-to-left rows: wire comes in from the right. */
+.drive-node:nth-child(6n + 5) > .drive-wire,
+.drive-node:nth-child(6n + 6) > .drive-wire {
+  left: auto;
+  right: calc(-1 * var(--gap-x));
+}
+
+.drive-node:nth-child(6n + 5) > .drive-wire > .drive-wire__pulse,
+.drive-node:nth-child(6n + 6) > .drive-wire > .drive-wire__pulse {
+  animation-name: pulse-right-to-left;
+}
+
+/* First drive of each row: wire drops down from the drive above. */
+.drive-node:nth-child(6n + 1) > .drive-wire,
+.drive-node:nth-child(6n + 4) > .drive-wire {
+  top: calc(-1 * var(--gap-y));
+  left: 50%;
+  right: auto;
+  width: var(--wire-thickness);
+  height: var(--gap-y);
+  transform: translateX(-50%);
+}
+
+.drive-node:nth-child(6n + 1) > .drive-wire > .drive-wire__pulse,
+.drive-node:nth-child(6n + 4) > .drive-wire > .drive-wire__pulse {
+  background-image: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.95), transparent);
+  background-size: 100% 40%;
+  animation-name: pulse-top-to-bottom;
+}
+
+/* Narrow screens: every wire drops down from the drive above. */
+@media (max-width: 860px) {
+  .drive-node:nth-child(n) > .drive-wire {
+    top: calc(-1 * var(--gap-y));
+    left: 50%;
+    right: auto;
+    width: var(--wire-thickness);
+    height: var(--gap-y);
+    transform: translateX(-50%);
+  }
+
+  .drive-node:nth-child(n) > .drive-wire > .drive-wire__pulse {
+    background-image: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.95), transparent);
+    background-size: 100% 40%;
+    animation-name: pulse-top-to-bottom;
+  }
+}
+
+@keyframes pulse-left-to-right {
+  from { background-position: -70% 0; }
+  to { background-position: 170% 0; }
+}
+
+@keyframes pulse-right-to-left {
+  from { background-position: 170% 0; }
+  to { background-position: -70% 0; }
+}
+
+@keyframes pulse-top-to-bottom {
+  from { background-position: 0 -70%; }
+  to { background-position: 0 170%; }
+}
+
+@keyframes wire-flicker {
+  0%, 92%, 100% { opacity: 1; }
+  94% { opacity: 0.75; }
+  96% { opacity: 1; }
+  97% { opacity: 0.85; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drive-wire,
+  .drive-wire__pulse {
+    animation: none;
+  }
+}

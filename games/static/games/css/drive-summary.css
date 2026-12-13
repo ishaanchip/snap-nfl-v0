@@ -1,0 +1,55 @@
+/*
+ * Play summary: shows the first two lines, with a "Read more" toggle.
+ * The toggle is a hidden checkbox, so no JavaScript is needed.
+ */
+.drive-summary {
+  margin-top: 6px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.drive-summary__toggle {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.drive-summary__text {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--text) 85%, transparent);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+.drive-summary__toggle:checked ~ .drive-summary__text {
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+}
+
+.drive-summary__more {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--team-color);
+  cursor: pointer;
+}
+
+.drive-summary__more::after {
+  content: "Read more ▾";
+}
+
+.drive-summary__toggle:checked ~ .drive-summary__more::after {
+  content: "Show less ▴";
+}
+
+.drive-summary__toggle:focus-visible ~ .drive-summary__more {
+  outline: 2px solid var(--team-color);
+  outline-offset: 2px;
+  border-radius: 4px;
+}

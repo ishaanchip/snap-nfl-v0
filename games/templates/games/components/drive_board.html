@@ -1,0 +1,9 @@
+<section class="drive-board" aria-label="Scoring drives">
+  <ol class="drive-board__track">
+    {% for drive in drives %}
+      {% include "games/components/drive_node.html" with drive=drive is_first=forloop.first %}
+    {% empty %}
+      <li class="drive-board__empty">No scoring drives yet.</li>
+    {% endfor %}
+  </ol>
+</section>

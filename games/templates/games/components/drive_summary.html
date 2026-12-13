@@ -1,0 +1,7 @@
+<div class="drive-summary">
+  <input class="drive-summary__toggle" type="checkbox" id="drive-summary-{{ summary_id }}">
+  <p class="drive-summary__text">{{ summary }}</p>
+  {% if summary|length > 90 %}
+    <label class="drive-summary__more" for="drive-summary-{{ summary_id }}"></label>
+  {% endif %}
+</div>

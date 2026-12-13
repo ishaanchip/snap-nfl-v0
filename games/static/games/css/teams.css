@@ -1,0 +1,15 @@
+/* Team colors. Classes come from the scoring team's name, slugified. */
+.drive-node {
+  --team-color: #9aa4b2;
+}
+
+.team--duke,
+.team--duke-blue-devils {
+  --team-color: #2f6bff;
+}
+
+.team--georgia-tech,
+.team--gt,
+.team--georgia-tech-yellow-jackets {
+  --team-color: #eaaa00;
+}
