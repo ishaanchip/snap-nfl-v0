@@ -1,13 +1,13 @@
 /*
- * The glowing "LED" wire leading into a drive. It sits in the drive it
- * leads to, so it takes that drive's scoring team color.
+ * The glowing "LED" wire leading into a drive: a white-smoke bar with a
+ * halo in the color of the team that scored the drive it leads to.
  */
 .drive-wire {
   position: absolute;
   z-index: 0;
   border-radius: 999px;
   overflow: hidden;
-  background: var(--team-color);
+  background: var(--wire-color);
   box-shadow:
     0 0 4px var(--team-color),
     0 0 12px var(--team-color),
@@ -15,7 +15,7 @@
   animation: wire-flicker 6s infinite;
 }
 
-/* A bright highlight that travels along the wire in drive order. */
+/* A team-colored highlight that travels along the wire in drive order. */
 .drive-wire__pulse {
   position: absolute;
   inset: 0;
@@ -33,7 +33,7 @@
 }
 
 .drive-wire__pulse {
-  background-image: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95), transparent);
+  background-image: linear-gradient(90deg, transparent, var(--team-color), transparent);
   background-size: 40% 100%;
   animation-name: pulse-left-to-right;
 }
@@ -63,7 +63,7 @@
 
 .drive-node:nth-child(6n + 1) > .drive-wire > .drive-wire__pulse,
 .drive-node:nth-child(6n + 4) > .drive-wire > .drive-wire__pulse {
-  background-image: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.95), transparent);
+  background-image: linear-gradient(180deg, transparent, var(--team-color), transparent);
   background-size: 100% 40%;
   animation-name: pulse-top-to-bottom;
 }
@@ -80,7 +80,7 @@
   }
 
   .drive-node:nth-child(n) > .drive-wire > .drive-wire__pulse {
-    background-image: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.95), transparent);
+    background-image: linear-gradient(180deg, transparent, var(--team-color), transparent);
     background-size: 100% 40%;
     animation-name: pulse-top-to-bottom;
   }
