@@ -16,8 +16,9 @@
 
 .drive-summary__text {
   margin: 0;
-  font-size: 0.9rem;
-  line-height: 1.5;
+  font-family: var(--font-description);
+  font-size: 0.82rem;
+  line-height: 1.6;
   color: color-mix(in srgb, var(--text) 85%, transparent);
   display: -webkit-box;
   -webkit-box-orient: vertical;

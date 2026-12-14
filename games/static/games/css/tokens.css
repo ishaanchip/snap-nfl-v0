@@ -8,15 +8,12 @@
   --text-muted: #8c95a5;
   --radius: 14px;
 
-  --board-columns: 3;
-  --gap-x: 72px;
-  --gap-y: 72px;
-  --wire-thickness: 4px;
-  --wire-color: whitesmoke;
-  --wire-pulse: #ffffff;
-  --pulse-duration: 2.4s;
+  --slider-visible: 4;
+  --slider-gap: 20px;
+  --slider-edge: 56px;
 
   --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
   --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-description: "Source Code Pro", ui-monospace, Menlo, Consolas, monospace;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }

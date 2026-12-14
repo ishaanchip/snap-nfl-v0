@@ -1,6 +1,3 @@
 <li class="drive-node team--{{ drive.scoring_team|slugify }}">
-  {% if not is_first %}
-    {% include "games/components/drive_wire.html" %}
-  {% endif %}
   {% include "games/components/drive_card.html" with drive=drive %}
 </li>

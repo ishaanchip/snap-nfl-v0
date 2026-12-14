@@ -17,7 +17,7 @@
 }
 
 .drive-card:hover {
-  transform: translateY(-2px);
+  transform: scale(1.04);
   box-shadow:
     0 0 10px color-mix(in srgb, var(--team-color) 65%, transparent),
     0 0 36px -6px var(--team-color);

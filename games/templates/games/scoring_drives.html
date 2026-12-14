@@ -6,8 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ title }}</title>
   <link rel="stylesheet" href="{% static 'games/css/main.css' %}">
+  <script src="{% static 'games/js/drive-slider.js' %}" defer></script>
 </head>
 <body>
-  {% include "games/components/drive_board.html" with drives=object_list %}
+  {% include "games/components/drive_slider.html" with drives=object_list %}
 </body>
 </html>

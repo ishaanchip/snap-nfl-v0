@@ -1,0 +1,125 @@
+/*
+ * Horizontal drive slider. Four cards fit across the track; arrow buttons
+ * on each edge page through the rest, and swipe or trackpad scrolling works
+ * too. Cards snap into place.
+ */
+.drive-slider {
+  position: relative;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.drive-slider__track {
+  list-style: none;
+  margin: 0;
+  display: flex;
+  gap: var(--slider-gap);
+  /* Room for the arrows on the sides, and for the card glow and hover lift. */
+  padding: 28px var(--slider-edge);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--slider-edge);
+  scrollbar-width: none;
+}
+
+.drive-slider__track::-webkit-scrollbar {
+  display: none;
+}
+
+.drive-node {
+  flex: 0 0 calc(
+    (100% - (var(--slider-visible) - 1) * var(--slider-gap)) / var(--slider-visible)
+  );
+  display: flex;
+  scroll-snap-align: start;
+}
+
+.drive-slider__empty {
+  flex: 1;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+/* Edge arrows: a full-height panel fading into the page, like a streaming row. */
+.drive-slider__arrow {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 2;
+  width: var(--slider-edge);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  color: var(--text);
+  cursor: pointer;
+  opacity: 0.55;
+  transition: opacity 0.2s ease;
+}
+
+.drive-slider__arrow--prev {
+  left: 0;
+  background: linear-gradient(90deg, var(--bg) 35%, transparent);
+}
+
+.drive-slider__arrow--next {
+  right: 0;
+  background: linear-gradient(270deg, var(--bg) 35%, transparent);
+}
+
+.drive-slider:hover .drive-slider__arrow,
+.drive-slider__arrow:focus-visible {
+  opacity: 1;
+}
+
+.drive-slider__arrow:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: -4px;
+}
+
+.drive-slider__chevron {
+  width: 14px;
+  height: 14px;
+  border-top: 3px solid currentColor;
+  border-right: 3px solid currentColor;
+  transition: transform 0.2s ease;
+}
+
+.drive-slider__arrow--prev .drive-slider__chevron {
+  transform: translateX(3px) rotate(-135deg);
+}
+
+.drive-slider__arrow--next .drive-slider__chevron {
+  transform: translateX(-3px) rotate(45deg);
+}
+
+.drive-slider__arrow:hover .drive-slider__chevron {
+  scale: 1.3;
+}
+
+/* Every drive already fits: no arrows needed. */
+.drive-slider--static .drive-slider__arrow {
+  display: none;
+}
+
+/* Fewer cards per view on smaller screens. */
+@media (max-width: 1000px) {
+  :root {
+    --slider-visible: 2;
+  }
+}
+
+@media (max-width: 600px) {
+  :root {
+    --slider-visible: 1;
+    --slider-edge: 36px;
+    --slider-gap: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drive-slider__track {
+    scroll-behavior: auto;
+  }
+}

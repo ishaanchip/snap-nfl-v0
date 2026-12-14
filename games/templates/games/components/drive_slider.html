@@ -1,0 +1,11 @@
+<section class="drive-slider" aria-label="Scoring drives" data-drive-slider>
+  {% include "games/components/slider_arrow.html" with direction="prev" label="Previous drives" %}
+  <ol class="drive-slider__track" data-slider-track>
+    {% for drive in drives %}
+      {% include "games/components/drive_node.html" with drive=drive %}
+    {% empty %}
+      <li class="drive-slider__empty">No scoring drives yet.</li>
+    {% endfor %}
+  </ol>
+  {% include "games/components/slider_arrow.html" with direction="next" label="Next drives" %}
+</section>

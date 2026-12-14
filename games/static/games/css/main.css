@@ -1,9 +1,8 @@
 /* Entry stylesheet: pulls in each component's styles. */
-@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Source+Code+Pro:wght@400;500&display=swap");
 @import url("tokens.css");
 @import url("teams.css");
 @import url("page.css");
-@import url("drive-board.css");
-@import url("drive-wire.css");
+@import url("drive-slider.css");
 @import url("drive-card.css");
 @import url("drive-summary.css");
