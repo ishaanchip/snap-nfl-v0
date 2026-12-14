@@ -13,6 +13,7 @@
   --gap-y: 72px;
   --wire-thickness: 4px;
   --wire-color: whitesmoke;
+  --wire-pulse: #ffffff;
   --pulse-duration: 2.4s;
 
   --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
